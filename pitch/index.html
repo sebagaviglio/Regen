@@ -861,12 +861,14 @@ footer{padding-block:56px 48px; border-top:1px solid var(--line); overflow:hidde
   function stopAll(){
     playing=false; clearTimeout(timer); cancelAnimationFrame(raf);
     if(audio){audio.pause(); audio=null}
+    ttsStop();
     subs.hidden=true; ccBtn.hidden=true;
     playBtn.querySelector('span').textContent='Reproducir pitch';
     playBtn.querySelector('svg').innerHTML='<path d="M3 1.5v11l9-5.5z" fill="currentColor"/>';
   }
   function tick(){
     if(!playing) return;
+    if(tts){ sBar.style.transform='scaleX('+Math.min(1,(ttsK+.5)/parts.length)+')'; raf=requestAnimationFrame(tick); return }
     var el=(audio && !isNaN(audio.duration) && audio.duration>0) ? audio.currentTime : (performance.now()-t0)/1000;
     var total=(audio && audio.duration>0) ? audio.duration : dur;
     var p=Math.min(1, el/total); sBar.style.transform='scaleX('+p+')';
@@ -876,14 +878,40 @@ footer{padding-block:56px 48px; border-top:1px solid var(--line); overflow:hidde
     raf=requestAnimationFrame(tick);
   }
   function next(){ if(!playing) return; if(idx<slides.length-1){idx++; go()} else stopAll() }
+  /* voz del navegador mientras no estén los audios grabados (pitch/audio/slide-N.mp3) */
+  var synth=('speechSynthesis' in window)?window.speechSynthesis:null, ttsVoice=null, tts=false, ttsK=0, ttsWatch=null;
+  function pickVoice(){ if(!synth) return; var vs=synth.getVoices().filter(function(v){return /^es/i.test(v.lang)}); if(!vs.length) return;
+    function score(v){ var l=v.lang.toLowerCase(), n=v.name.toLowerCase(), sc=0; if(l==='es-ar') sc+=50; else if(l==='es-419'||l==='es-us'||l==='es-mx') sc+=30; else if(l==='es-es') sc+=20;
+      if(/natural|neural|online/.test(n)) sc+=25; if(/google/.test(n)) sc+=15; if(/paulina|m\u00f3nica|monica|jorge|diego|isabela/.test(n)) sc+=10;
+      if(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bad news|bells|bubbles|jester|organ|trinoids|whisper|zarvox|albert|bahh|boing/.test(n)) sc-=60; return sc }
+    vs.sort(function(a,b){return score(b)-score(a)}); ttsVoice=vs[0] }
+  if(synth){ pickVoice(); if('onvoiceschanged' in synth) synth.onvoiceschanged=pickVoice }
+  function ttsStop(){ tts=false; clearTimeout(ttsWatch); if(synth) synth.cancel() }
+  function speakOr(sec){
+    if(!synth){ sMode.textContent='Subtítulos'; timer=setTimeout(next, sec*1000); return }
+    var myIdx=idx, started=false; tts=true; ttsK=0; sMode.textContent='Voz del navegador'; synth.cancel();
+    function giveUp(){ if(started||!playing||idx!==myIdx) return; tts=false; synth.cancel(); sMode.textContent='Subtítulos'; t0=performance.now(); timer=setTimeout(next, sec*1000) }
+    ttsWatch=setTimeout(giveUp, 3500);
+    (function one(){
+      if(!playing||idx!==myIdx||!tts) return;
+      if(ttsK>=parts.length){ tts=false; next(); return }
+      var txt=parts[ttsK].trim(), u=new SpeechSynthesisUtterance(txt);
+      if(ttsVoice){ u.voice=ttsVoice; u.lang=ttsVoice.lang } else u.lang='es-AR';
+      u.rate=1.02; u.pitch=1;
+      u.onstart=function(){ started=true; clearTimeout(ttsWatch); sText.textContent=txt };
+      u.onend=function(){ if(!tts||idx!==myIdx) return; ttsK++; one() };
+      u.onerror=function(e){ if(e.error==='interrupted'||e.error==='canceled') return; if(!started){ giveUp(); return } ttsK++; one() };
+      synth.speak(u);
+    })();
+  }
   function go(){
-    clearTimeout(timer); cancelAnimationFrame(raf); if(audio){audio.pause(); audio=null}
+    clearTimeout(timer); cancelAnimationFrame(raf); if(audio){audio.pause(); audio=null} ttsStop();
     var s=SCRIPT[idx]; slides[idx].scrollIntoView({behavior:reduce?'auto':'smooth', block:'start'});
     sSlide.textContent=(idx+1)+' / '+slides.length; parts=sentences(s.t); dur=s.d; t0=performance.now();
     subs.hidden=!showCC; sText.textContent=parts[0].trim();
     if(s.v){ vid.restart() }
-    var a=new Audio('audio/slide-'+(idx+1)+'.mp3'); audio=a; var fellBack=false;
-    function fallback(){ if(fellBack||audio!==a) return; fellBack=true; audio=null; sMode.textContent='Subtítulos'; timer=setTimeout(next, dur*1000) }
+    var a=new Audio('/pitch/audio/slide-'+(idx+1)+'.mp3'); audio=a; var fellBack=false, myIdx=idx;
+    function fallback(){ if(fellBack||audio!==a) return; fellBack=true; audio=null; if(playing && idx===myIdx) speakOr(dur) }
     a.addEventListener('error', fallback);
     a.addEventListener('ended', function(){ if(audio===a) next() });
     a.addEventListener('playing', function(){ sMode.textContent='Voz'; t0=performance.now() });
