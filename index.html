@@ -337,6 +337,63 @@
   .ciclo__text{margin-top:8px;font-size:15px;color:#4A4740;}
   @media(max-width:860px){.ciclo__grid{grid-template-columns:1fr;}}
 
+  /* Caso de ejemplo (Martín): del primer día al tablero que recibe */
+  .caso{margin-top:var(--s7);padding-top:var(--s6);border-top:1px solid rgba(120,143,118,.3);position:relative;z-index:1;}
+  .caso__head{max-width:640px;margin-bottom:var(--s5);}
+  .caso__heading{margin-top:var(--s2);font-size:clamp(26px,3.2vw,40px);line-height:1.12;}
+  .caso__intro{margin-top:var(--s3);font-size:17px;color:#4A4740;max-width:560px;}
+  .caso__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s6);align-items:start;}
+  .caso__pasos{list-style:none;margin:0;padding:0;position:relative;}
+  .caso__pasos::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:1px;background:rgba(120,143,118,.35);}
+  .caso__paso{position:relative;display:grid;grid-template-columns:36px 1fr;gap:var(--s3);padding-bottom:var(--s4);}
+  .caso__paso:last-child{padding-bottom:0;}
+  .caso__n{
+    position:relative;width:36px;height:36px;border-radius:50%;
+    background:var(--cream-s);border:1px solid var(--sage);
+    display:grid;place-items:center;
+    font-family:'Bodoni Moda',serif;font-size:15px;color:var(--sage);
+  }
+  .caso__paso-title{font-weight:500;font-size:17px;line-height:1.3;padding-top:6px;}
+  .caso__paso-text{margin-top:4px;font-size:15px;color:#4A4740;}
+  .caso__tablero{
+    background:linear-gradient(155deg,var(--moss) 0%,var(--black) 100%);
+    color:var(--linen);padding:var(--s4);
+  }
+  .caso__tablero-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);flex-wrap:wrap;}
+  .caso__tablero-title{font-family:'Bodoni Moda',serif;font-weight:400;font-size:22px;line-height:1.2;}
+  .caso__tablero-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,239,229,.6);}
+  .caso__fila{margin-top:var(--s4);}
+  .caso__fila-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:14px;}
+  .caso__fila-nombre{font-weight:500;}
+  .caso__fila-valor{color:rgba(244,239,229,.78);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .caso__barra{position:relative;height:8px;margin-top:12px;background:rgba(244,239,229,.08);}
+  .caso__zona{position:absolute;top:-3px;bottom:-3px;left:var(--z0);width:var(--zw);border:1px solid rgba(168,190,166,.5);}
+  .caso__barra i{
+    position:absolute;inset:0 auto 0 0;width:var(--ahora);background:#A8BEA6;
+    transform:scaleX(0);transform-origin:left center;
+    transition:transform 1.3s var(--ease) .3s;
+  }
+  .caso__barra b{position:absolute;top:-5px;bottom:-5px;left:var(--antes);width:2px;background:var(--stone);}
+  .caso__tablero.is-visible .caso__barra i{transform:none;}
+  .caso__leyenda{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);margin-top:var(--s4);font-size:12px;color:rgba(244,239,229,.7);}
+  .caso__leyenda span{display:inline-flex;align-items:center;gap:8px;}
+  .caso__leyenda i{display:inline-block;width:14px;height:8px;background:#A8BEA6;}
+  .caso__leyenda b{display:inline-block;width:2px;height:12px;background:var(--stone);}
+  .caso__leyenda u{display:inline-block;width:14px;height:10px;border:1px solid rgba(168,190,166,.6);}
+  .caso__aviso{margin-top:var(--s3);font-size:12px;line-height:1.5;color:rgba(244,239,229,.6);}
+  .caso__entregables{margin-top:var(--s6);}
+  .caso__entregables-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-top:var(--s3);}
+  .caso__entregable{border-top:1px solid var(--sage);padding-top:var(--s3);}
+  .caso__entregable-title{font-weight:500;font-size:17px;line-height:1.3;}
+  .caso__entregable-text{margin-top:6px;font-size:15px;color:#4A4740;}
+  @media(max-width:860px){
+    .caso__grid{grid-template-columns:1fr;gap:var(--s5);}
+    .caso__entregables-grid{grid-template-columns:1fr;gap:var(--s3);}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .caso__barra i{transform:none;transition:none;}
+  }
+
   /* Para quién */
   .para__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);position:relative;z-index:1;}
   .para__card{
@@ -927,6 +984,123 @@
           <svg class="ciclo__icon" viewBox="0 0 48 48"><use href="#iCross"/></svg>
           <h4 class="ciclo__title">Volvemos a medir</h4>
           <p class="ciclo__text">Revisamos los resultados cada pocas semanas y ajustamos. El progreso no es una promesa: es un número.</p>
+        </div>
+      </div>
+
+      <!-- CASO DE EJEMPLO -->
+      <div class="caso">
+        <div class="caso__head reveal">
+          <p class="label label--sage">Un caso para entenderlo</p>
+          <h3 class="display caso__heading">Así se ve REGEN en la vida de <span class="accent">Martín</span>.</h3>
+          <p class="caso__intro">Tiene 41 años y es gerente comercial. Entrena tres veces por semana, pero duerme mal, llega cansado a la tarde y tiene análisis de hace cuatro meses que nadie le explicó del todo.</p>
+        </div>
+
+        <div class="caso__grid">
+          <ol class="caso__pasos reveal">
+            <li class="caso__paso">
+              <span class="caso__n" aria-hidden="true">1</span>
+              <div>
+                <h4 class="caso__paso-title">Se suma a un plan</h4>
+                <p class="caso__paso-text">Lo elige desde regen.ar o llega por una invitación. Paga con Mercado Pago y puede cancelar cuando quiera.</p>
+              </div>
+            </li>
+            <li class="caso__paso">
+              <span class="caso__n" aria-hidden="true">2</span>
+              <div>
+                <h4 class="caso__paso-title">Entrevista inicial en la app</h4>
+                <p class="caso__paso-text">Cuenta su objetivo, su rutina y su sueño, y sube los análisis que ya tiene. No empieza de cero.</p>
+              </div>
+            </li>
+            <li class="caso__paso">
+              <span class="caso__n" aria-hidden="true">3</span>
+              <div>
+                <h4 class="caso__paso-title">El médico revisa y valida</h4>
+                <p class="caso__paso-text">Lee sus resultados y pide estudios complementarios solo si hacen falta.</p>
+              </div>
+            </li>
+            <li class="caso__paso">
+              <span class="caso__n" aria-hidden="true">4</span>
+              <div>
+                <h4 class="caso__paso-title">Recibe su protocolo</h4>
+                <p class="caso__paso-text">Sueño, fuerza, nutrición y estrés calibrados a sus datos, con un coach y un asistente con IA disponible a cualquier hora.</p>
+              </div>
+            </li>
+            <li class="caso__paso">
+              <span class="caso__n" aria-hidden="true">5</span>
+              <div>
+                <h4 class="caso__paso-title">Vuelve a medir</h4>
+                <p class="caso__paso-text">A las pocas semanas ve su avance en números y el protocolo se ajusta.</p>
+              </div>
+            </li>
+          </ol>
+
+          <figure class="caso__tablero reveal" style="margin:0;">
+            <div class="caso__tablero-head">
+              <p class="caso__tablero-title">Tablero de Martín</p>
+              <p class="caso__tablero-sub">Antes y ahora</p>
+            </div>
+
+            <div class="caso__fila">
+              <div class="caso__fila-top">
+                <span class="caso__fila-nombre">Vitamina D</span>
+                <span class="caso__fila-valor">18 → 34 ng/mL</span>
+              </div>
+              <div class="caso__barra" role="img" aria-label="Vitamina D: de 18 a 34 ng/mL. Rango de referencia: 30 a 60.">
+                <span class="caso__zona" style="--z0:37.5%;--zw:37.5%;"></span>
+                <i style="--ahora:42.5%;"></i>
+                <b style="--antes:22.5%;"></b>
+              </div>
+            </div>
+
+            <div class="caso__fila">
+              <div class="caso__fila-top">
+                <span class="caso__fila-nombre">Glucemia en ayunas</span>
+                <span class="caso__fila-valor">104 → 92 mg/dL</span>
+              </div>
+              <div class="caso__barra" role="img" aria-label="Glucemia en ayunas: de 104 a 92 mg/dL. Rango de referencia: 70 a 99.">
+                <span class="caso__zona" style="--z0:12.5%;--zw:36.25%;"></span>
+                <i style="--ahora:40%;"></i>
+                <b style="--antes:55%;"></b>
+              </div>
+            </div>
+
+            <div class="caso__fila">
+              <div class="caso__fila-top">
+                <span class="caso__fila-nombre">Sueño por noche</span>
+                <span class="caso__fila-valor">5 h 40 → 7 h</span>
+              </div>
+              <div class="caso__barra" role="img" aria-label="Sueño por noche: de 5 horas 40 a 7 horas. Rango recomendado: 7 a 9 horas.">
+                <span class="caso__zona" style="--z0:60%;--zw:40%;"></span>
+                <i style="--ahora:60%;"></i>
+                <b style="--antes:33.3%;"></b>
+              </div>
+            </div>
+
+            <div class="caso__leyenda" aria-hidden="true">
+              <span><b></b> Antes</span>
+              <span><i></i> Ahora</span>
+              <span><u></u> Rango de referencia</span>
+            </div>
+            <figcaption class="caso__aviso caso__aviso--ej">Ejemplo ilustrativo con datos inventados. Cada persona responde distinto y los resultados no están garantizados.</figcaption>
+          </figure>
+        </div>
+
+        <div class="caso__entregables reveal">
+          <p class="label">Lo que Martín recibe</p>
+          <div class="caso__entregables-grid">
+            <div class="caso__entregable">
+              <h4 class="caso__entregable-title">Su lectura médica</h4>
+              <p class="caso__entregable-text">Sus biomarcadores, revisados por un médico matriculado y explicados en palabras claras.</p>
+            </div>
+            <div class="caso__entregable">
+              <h4 class="caso__entregable-title">Su protocolo</h4>
+              <p class="caso__entregable-text">Un plan de sueño, fuerza, nutrición y estrés, con el nivel de evidencia de cada recomendación.</p>
+            </div>
+            <div class="caso__entregable">
+              <h4 class="caso__entregable-title">Su tablero de evolución</h4>
+              <p class="caso__entregable-text">El antes y el ahora en la app, para saber si lo que hace funciona.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
