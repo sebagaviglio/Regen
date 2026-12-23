@@ -120,7 +120,7 @@ section{padding-block:104px; position:relative}
 .mkt .lede{color:var(--panelInk2)}
 .big{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:56px; border-top:1px solid color-mix(in srgb,var(--panelInk) 22%,transparent)}
 .big div{padding:26px 24px 26px 0; border-bottom:1px solid color-mix(in srgb,var(--panelInk) 22%,transparent)}
-.big strong{display:block; font-family:var(--serif); font-weight:400; font-size:clamp(38px,4.6vw,58px); line-height:1; font-variant-numeric:tabular-nums}
+.big strong{display:block; white-space:nowrap; font-family:var(--serif); font-weight:400; font-size:clamp(34px,4vw,54px); line-height:1; font-variant-numeric:tabular-nums}
 .big span{display:block; margin-top:12px; font-size:14.5px; color:var(--panelInk2); max-width:26ch}
 @media (max-width:900px){.big{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.big{grid-template-columns:1fr}}
@@ -430,7 +430,7 @@ footer{background:var(--panel); color:var(--panelInk); padding-block:64px calc(4
     <p class="label">Economía global del bienestar</p>
     <p class="big" style="font-size:104px;margin-top:14px">US$<span data-count="7.5" data-dec="1">0</span> B</p>
     <p class="cap">en 2025. Llegaría a <b style="color:var(--ink);font-weight:500">US$10,9 billones</b> en 2030, 7,7% por año.</p>
-    <p class="cap fade-late" style="margin-top:22px;border-top:1px solid rgba(244,239,229,.25);padding-top:16px">Medicina personalizada y longevidad: <b style="color:var(--ink);font-weight:500">US$364.000 M</b>, +9,3% anual.</p>
+    <p class="cap fade-late" style="margin-top:22px;border-top:1px solid rgba(244,239,229,.25);padding-top:16px">Medicina personalizada y longevidad: <b style="color:var(--ink);font-weight:500">US$364.000 M</b>, +7,7% en el último año.</p>
   </div>
 </section>
 
@@ -525,15 +525,15 @@ footer{background:var(--panel); color:var(--panelInk); padding-block:64px calc(4
 
 </div></template>
     <div class="big rv">
-      <div><strong class="tab">US$7,5 B</strong><span>economía global del bienestar en 2025, récord histórico</span></div>
-      <div><strong class="tab">US$364.000 M</strong><span>medicina personalizada, diagnóstico preventivo y longevidad; crece 9,3% por año</span></div>
-      <div><strong class="tab">+US$250 MM</strong><span>mercado de longevidad de consumo estimado por TD Cowen</span></div>
-      <div><strong class="tab">3,6 M</strong><span>personas van al gimnasio en Argentina: ya invierten en su cuerpo</span></div>
+      <div><strong class="tab">US$7,5 B</strong><span>economía global del bienestar en 2025: más grande que toda la industria de IT y casi 4 veces la farmacéutica</span></div>
+      <div><strong class="tab">US$0,85 B</strong><span>(US$851.000 millones) prevención y medicina personalizada, el segmento de REGEN; llegaría a US$1,2 billones en 2030</span></div>
+      <div><strong class="tab">US$0,36 B</strong><span>(US$364.000 millones) solo medicina personalizada (diagnóstico preventivo y programas de salud), +7,7% en el último año</span></div>
+      <div><strong class="tab">10 veces</strong><span>menos gasto por persona en Latinoamérica (US$635 al año) que en Norteamérica (US$6.419): el espacio para crecer</span></div>
     </div>
     <div class="mgrid">
       <div class="rv">
         <p class="chart-title">Economía global del bienestar</p>
-        <p class="chart-note" style="margin-top:0">Billones de dólares. Crece 7,7% por año hasta 2030, por encima del PBI mundial.</p>
+        <p class="chart-note" style="margin-top:0">Billones de dólares. Crece 7,7% por año hasta 2030; el PBI mundial, 5,1%. Pasa de 6,4% a 7,2% de la economía del mundo.</p>
         <div class="bars" id="bars" role="img" aria-label="Economía global del bienestar: 6,8 billones en 2024, 7,5 en 2025 y 10,9 proyectados en 2030">
           <div class="b"><span>6,8</span><i style="--h:62.4%"></i></div>
           <div class="b"><span>7,5</span><i style="--h:68.8%"></i></div>
@@ -562,7 +562,14 @@ footer{background:var(--panel); color:var(--panelInk); padding-block:64px calc(4
       <div class="rv"><span class="d">+11 pp</span><h3>El consumidor pide pruebas</h3><p>Los que más gastan tienen 11 puntos más de intención de compra cuando ven evidencia de eficacia. Para ellos, eficacia pesa tanto como precio.</p><small>McKinsey, Future of Wellness, nov. 2026</small></div>
       <div class="rv"><span class="d">35% → 55%</span><h3>Pocos gastan mucho</h3><p>Un 35% de los consumidores concentra el 55% del gasto en bienestar. Es el público de Activo y Elite.</p><small>McKinsey, Future of Wellness, nov. 2026</small></div>
       <div class="rv"><span class="d">Gym + médico</span><h3>La convergencia ya empezó</h3><p>Life Time abrió Miora, clínicas de longevidad dentro de sus clubes, y Equinox vende programas de longevidad. Valida la alianza con gimnasios.</p><small>Athletech News, Fortune</small></div>
-      <div class="rv"><span class="d">US$3.999</span><h3>Las empresas pagan el burnout</h3><p>Costo anual por empleado operativo; US$10.824 por gerente y US$20.683 por ejecutivo. Base para la futura línea B2B.</p><small>American Journal of Preventive Medicine, 2025</small></div>
+      <div class="rv"><span class="d">1,3%</span><h3>Paga la persona, no la empresa</h3><p>El bienestar corporativo es el único segmento estancado: crece 1,3% por año. El dinero lo mueve quien se cuida. Por eso REGEN empieza por la suscripción individual.</p><small>Global Wellness Institute, nov. 2026</small></div>
+    </div>
+    <p class="chart-title rv" style="margin-top:64px">Señales que encajan con REGEN</p>
+    <div class="ins" style="margin-top:20px">
+      <div class="rv"><span class="d">Medir</span><h3>Lo que se va a pagar en 2027</h3><p>Dormir profundo, un sistema nervioso regulado, un cuerpo fuerte y menos inflamación, seguidos con datos como el sueño, la variabilidad cardíaca y la fuerza.</p><small>Tendencias de neurowellness, dic. 2026</small></div>
+      <div class="rv"><span class="d">450+</span><h3>El diagnóstico premium ya escala</h3><p>Medici ofrece una evaluación ejecutiva con más de 450 biomarcadores, y Longevium tiene 3 clínicas en Dubái y abre en Abu Dabi y Bali.</p><small>Medici Health, Longevium, nov. 2026</small></div>
+      <div class="rv"><span class="d">Equipo</span><h3>La prevención no es de un solo profesional</h3><p>En el Global Wellness Summit 2026 se planteó que tratar la enfermedad y evitarla son trabajos distintos: hace falta el médico y otros expertos. Es el modelo médico + coach.</p><small>Anna Bjurstam, Global Wellness Summit 2026</small></div>
+      <div class="rv"><span class="d">Guardar ≠ hacer</span><h3>La información no alcanza</h3><p>La gente guarda consejos de sueño, ejercicio y comida, pero sostenerlos pide tiempo y acompañamiento de alguien con criterio.</p><small>Conversación en redes, nov. 2026</small></div>
     </div>
   </div>
 </section>
@@ -695,7 +702,7 @@ footer{background:var(--panel); color:var(--panelInk); padding-block:64px calc(4
     </div>
     <div class="lines">
       <div class="rv"><p class="when">Hoy</p><h3>Suscripciones digitales</h3><p>Alcance nacional, costo marginal bajo por cliente gracias al asistente.</p></div>
-      <div class="rv"><p class="when">Próximo</p><h3>Sede en Mendiolaza</h3><p>Estación de medición de 30 minutos: composición corporal, edad biológica y fuerza, con los resultados en la app.</p></div>
+      <div class="rv"><p class="when">Próximo</p><h3>Alianzas</h3><p>Gimnasios, running clubs y estudios de pilates, donde ya está la gente que invierte en su cuerpo.</p></div>
       <div class="rv"><p class="when">Después</p><h3>Productos y B2B</h3><p>Línea propia registrada y programas con gimnasios y empresas.</p></div>
     </div>
   </div>
@@ -709,8 +716,8 @@ footer{background:var(--panel); color:var(--panelInk); padding-block:64px calc(4
     <div class="road">
       <div class="rv"><p class="st done">Listo</p><h3>Web y app en producción</h3><p>regen.ar y app.regen.ar, con planes publicados y cobro por Mercado Pago.</p></div>
       <div class="rv"><p class="st done">Listo</p><h3>Asistente con IA y voz</h3><p>Responde desde una base médica propia de más de 100 páginas, con límites legales claros.</p></div>
-      <div class="rv"><p class="st done">Listo</p><h3>Invitaciones de cortesía</h3><p>Acceso de 3 meses para atraer a los primeros clientes.</p></div>
-      <div class="rv"><p class="st wip">En curso</p><h3>Director médico y sede</h3><p>Búsqueda de socio médico, habilitación y equipamiento del local.</p></div>
+      <div class="rv"><p class="st done">Listo</p><h3>Director médico y equipo</h3><p>Director médico asociado y equipo interdisciplinario confirmados.</p></div>
+      <div class="rv"><p class="st wip">En curso</p><h3>Lanzamiento</h3><p>Prelanzamiento a fines de diciembre de 2026, con acceso de cortesía de 3 meses para los primeros clientes.</p></div>
     </div>
   </div>
 </section>
@@ -724,7 +731,7 @@ footer{background:var(--panel); color:var(--panelInk); padding-block:64px calc(4
       <div class="rv"><p class="amount">[Monto]</p><small style="font-size:14px; color:var(--panelInk2)">A definir con la dirección antes de compartir.</small></div>
       <div class="use rv">
         <div><b>Equipo médico</b><span>director médico y profesionales para validar a escala</span></div>
-        <div><b>Sede Mendiolaza</b><span>habilitación y estación de medición</span></div>
+        <div><b>Producto</b><span>app, asistente y seguimiento de resultados</span></div>
         <div><b>Adquisición</b><span>alianzas con gimnasios, running clubs y pilates</span></div>
       </div>
     </div>
@@ -735,7 +742,8 @@ footer{background:var(--panel); color:var(--panelInk); padding-block:64px calc(4
   <div class="wrap">
     <p class="kicker">Fuentes</p>
     <ol>
-      <li>Global Wellness Institute, <a href="https://tradearabia.com/News/489547/Global-wellness-economy-reaches-%247.5trn-with-market-projected-to-approach-%2411trn-by-2030">Global Wellness Economy Monitor 2026</a> (noviembre 2026): US$7,5 billones en 2025, US$8,2 billones en 2026 y US$10,9 billones en 2030, 7,7% anual; medicina personalizada US$364.000 millones, 9,3% anual. Dato de 2024 del <a href="https://www.healthclubmanagement.co.uk/health-club-management-news/Global-wellness-economy-hits-new-record-peak-of-US68trn-forecast-to-reach-US98trn-by-2029/361529">informe 2025</a>.</li>
+      <li>Global Wellness Institute, <a href="https://globalwellnessinstitute.org/press-room/press-releases/global-wellness-economy-monitor-2026/">Global Wellness Economy Monitor 2026</a> (11 de noviembre de 2026): US$7,5 billones en 2025, US$8,2 billones en 2026 y US$10,9 billones en 2030 (7,7% anual, contra 5,1% del PBI mundial); casi 4 veces la industria farmacéutica (US$1,94 billones); 6,36% del PBI mundial; medicina personalizada US$364.000 millones (+7,7% en el último año); bienestar corporativo +1,3% anual; gasto por persona de US$6.419 en Norteamérica y US$635 en Latinoamérica. Prevención y medicina personalizada, US$851.300 millones en 2025, vía <a href="https://www.healthclubmanagement.co.uk/health-club-management-news/Global-wellness-economy-reaches-US75trn-forecast-to-hit-US109trn-by-2030/363861">Health Club Management</a>; proyección a 2030 y comparación con IT (US$5,6 billones) según los gráficos del mismo informe.</li>
+      <li>Señales del mercado: Medici Health (evaluación ejecutiva con 450+ biomarcadores) y Longevium (clínicas en Dubái), publicaciones de noviembre de 2026; Anna Bjurstam en el Global Wellness Summit 2026.</li>
       <li>McKinsey, <a href="https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/future-of-wellness-trends">Future of Wellness</a> (noviembre 2026), vía <a href="https://www.nutraingredients.com/Article/2026/11/10/mckinsey-wellness-consumers-demand-more-proof/">NutraIngredients</a>.</li>
       <li>Life Time Miora, <a href="https://athletechnews.com/life-time-opens-second-miora-longevity-clinic/">Athletech News</a>; Equinox, <a href="https://fortune.com/well/article/equinox-fitness-longevity-program">Fortune</a>.</li>
       <li>Costo del burnout, estudio CUNY en American Journal of Preventive Medicine (2025), vía <a href="https://www.hrdive.com/news/burnout-costs-per-employee/742192/">HR Dive</a>.</li>
@@ -870,13 +878,13 @@ footer{background:var(--panel); color:var(--panelInk); padding-block:64px calc(4
   var SCRIPT=[
     {d:20,t:'Esto es REGEN, una plataforma de salud biológica basada en evidencia que funciona por suscripción. Hacemos tres cosas: medimos tu biología, intervenimos con un protocolo y un coach, y volvemos a medir para ajustar. En los próximos minutos te cuento por qué creemos que este es el momento.'},
     {d:25,t:'Hoy, quien quiere cuidarse paga piezas sueltas. Un chequeo una vez al año. Un nutricionista. El gimnasio. Un reloj que mide todo, pero que nadie interpreta. Cada uno ve una parte y nadie le dice a la persona si lo que hace está funcionando. Armado por cuenta propia, eso cuesta cerca de ciento noventa y cinco mil pesos por mes.'},
-    {d:44,v:true,t:'El mercado nos está dando la razón. La economía global del bienestar llegó a siete billones y medio de dólares en 2025 y va camino a casi once billones en 2030. Dentro de eso, la medicina personalizada y la longevidad ya mueven trescientos sesenta y cuatro mil millones de dólares, y crecen más de nueve por ciento por año. McKinsey muestra que el consumidor que más gasta pide pruebas: cuando ve evidencia, su intención de compra sube once puntos. Y gimnasios como Life Time y Equinox ya están sumando médicos adentro. Van a ganar los que puedan probar lo que prometen.'},
+    {d:46,v:true,t:'El mercado nos está dando la razón. En 2025 el mundo gastó siete billones y medio de dólares en bienestar: más que en toda la industria de la tecnología, y casi cuatro veces lo que mueve la industria farmacéutica. Va camino a once billones en 2030. El segmento de REGEN, prevención y medicina personalizada, ya mueve ochocientos cincuenta mil millones. Y en Latinoamérica se gasta diez veces menos por persona que en Norteamérica: ahí está el espacio para crecer. El consumidor que más gasta pide pruebas, y paga de su bolsillo: el bienestar corporativo es el único segmento estancado. Van a ganar los que puedan medir y probar lo que prometen.'},
     {d:25,t:'REGEN no es una consulta aislada: es un ciclo. Medimos, intervenimos y volvemos a medir. Cada protocolo lleva su nivel de evidencia, y si no tiene respaldo publicado, no entra. La inteligencia artificial acompaña las veinticuatro horas, pero el criterio es siempre médico. Y no hay barrera de entrada: se empieza con los análisis que la persona ya tiene.'},
     {d:36,t:'Pensemos en Martín: cuarenta y un años, gerente en Córdoba. Entrena, pero duerme mal y llega cansado a la tarde. Se suma al plan Activo, sube en la entrevista inicial los análisis que ya tenía, y el médico los revisa. Con eso armamos su protocolo de sueño, fuerza, nutrición y estrés, con un coach y un asistente disponible a cualquier hora. A las pocas semanas vuelve a medir y ve su avance en números. Y paga casi un treinta por ciento menos que armándolo por su cuenta.'},
     {d:27,t:'¿Quién más está en este espacio? Clínicas presenciales como ERA Longevity, chequeos ejecutivos una vez al año y apps de bienestar sin médico. Afuera, Function Health ya supera el medio millón de miembros. En Argentina, nadie combina coach, inteligencia artificial, validación médica y biomarcadores en una sola suscripción. Nuestro competidor real es no hacer nada, y nuestra ventaja es llegar primero, con rigor.'},
-    {d:23,t:'El modelo es recurrente desde el primer mes. Tres planes: Core, a cincuenta y nueve mil novecientos noventa y nueve pesos; Activo, el más elegido, a ciento treinta y nueve mil novecientos noventa y nueve; y Elite, con cupos limitados. Después se suman la sede de Mendiolaza, productos propios y programas para empresas.'},
-    {d:19,t:'Y no es una idea en papel. La web y la app ya están en producción, cobramos con Mercado Pago, y el asistente con inteligencia artificial responde desde una base médica propia. Hoy estamos sumando un director médico socio y preparando la sede.'},
-    {d:14,t:'Buscamos [monto] para pasar de producto a escala: equipo médico, sede y adquisición de clientes. Nos encantaría que seas parte. Gracias.'}
+    {d:23,t:'El modelo es recurrente desde el primer mes. Tres planes: Core, a cincuenta y nueve mil novecientos noventa y nueve pesos; Activo, el más elegido, a ciento treinta y nueve mil novecientos noventa y nueve; y Elite, con cupos limitados. Después se suman alianzas con gimnasios y estudios, productos propios y programas para empresas.'},
+    {d:19,t:'Y no es una idea en papel. La web y la app ya están en producción, cobramos con Mercado Pago, y el asistente con inteligencia artificial responde desde una base médica propia. Ya tenemos director médico asociado y equipo interdisciplinario, y lanzamos a fines de diciembre.'},
+    {d:14,t:'Buscamos [monto] para pasar de producto a escala: equipo médico, producto y adquisición de clientes. Nos encantaría que seas parte. Gracias.'}
   ];
   var playBtn=document.getElementById('playBtn'), ccBtn=document.getElementById('ccBtn');
   var subs=document.getElementById('subs'), sText=document.getElementById('subsText'), sSlide=document.getElementById('subsSlide'), sMode=document.getElementById('subsMode'), sBar=document.getElementById('subsBar');
