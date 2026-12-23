@@ -225,3 +225,47 @@ test('formulario: aviso de privacidad, línea de urgencias y consentimiento en e
   assert.equal(sent.privacy_version, 'v1-2026-10-validado', 'manda la versión del aviso');
   assert.equal(sent.email, 'ana@example.com');
 });
+
+// ── Caso de ejemplo en «Cómo funciona» ───────────────────────────────────
+// Un caso ilustrativo (Martín) para que se entienda qué hace REGEN y qué recibe la persona.
+// Los valores son inventados y se avisa; no promete resultados. Sin domicilio ni Diagnóstico
+// Inicial (se sacaron el 8/11/2026) y sin ubicación geográfica (plataforma, 9/10/2026).
+test('cómo funciona: caso de ejemplo con pasos, entregables y tablero ilustrativo', async () => {
+  const { ctx, page } = await open({ width: 1280, height: 900 });
+  const caso = await page.evaluate(() => {
+    const s = document.querySelector('#como-funciona .caso');
+    if (!s) return null;
+    return {
+      text: s.textContent,
+      pasos: s.querySelectorAll('.caso__paso').length,
+      entregables: s.querySelectorAll('.caso__entregable').length,
+      filas: s.querySelectorAll('.caso__fila').length,
+      aviso: !!s.querySelector('.caso__aviso'),
+    };
+  });
+  await ctx.close();
+  assert.ok(caso, 'falta el bloque .caso dentro de #como-funciona');
+  assert.match(caso.text, /Martín/);
+  assert.equal(caso.pasos, 5);
+  assert.equal(caso.entregables, 3);
+  assert.ok(caso.filas >= 3, 'el tablero muestra al menos 3 biomarcadores');
+  assert.ok(caso.aviso, 'el tablero avisa que es un ejemplo con datos inventados');
+  assert.doesNotMatch(caso.text, /domicilio|Diagnóstico Inicial|Córdoba|longevidad/i);
+});
+
+test('cómo funciona: las barras del tablero animan solo transform y con «reducir movimiento» quedan puestas', async () => {
+  const { ctx, page } = await open({ width: 390, height: 844, reducedMotion: 'reduce' });
+  const r = await page.evaluate(() => {
+    const barras = [...document.querySelectorAll('#como-funciona .caso__barra i')];
+    return barras.map((b) => {
+      const cs = getComputedStyle(b);
+      return { prop: cs.transitionProperty, tr: cs.transform };
+    });
+  });
+  await ctx.close();
+  assert.ok(r.length >= 3, 'no hay barras en el tablero');
+  for (const b of r) {
+    assert.match(b.prop, /^(transform|none|all)$/, `transiciona ${b.prop}`);
+    assert.notEqual(b.tr, 'matrix(0, 0, 0, 1, 0, 0)', 'con reducir movimiento la barra tiene que verse completa');
+  }
+});
